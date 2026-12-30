@@ -1,0 +1,80 @@
+/* Minha conta */
+.reservas li a {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  align-items: center;
+  gap: 0.1rem 1.25rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--linha);
+  text-decoration: none;
+}
+
+.reservas li:last-child a {
+  border-bottom: 1px solid var(--linha);
+}
+
+.reservas .foto {
+  grid-row: 1 / span 3;
+}
+
+.reservas strong {
+  align-self: end;
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.reservas strong::first-letter {
+  text-transform: uppercase;
+}
+
+.reservas a > span:last-child {
+  align-self: start;
+}
+
+.reservas .situacao {
+  color: var(--texto-fraco);
+}
+
+.reservas a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.reservas.anteriores .foto img {
+  filter: grayscale(1);
+}
+
+.sem-reservas {
+  padding: 2rem;
+  border: 1px solid var(--linha);
+  border-radius: var(--canto);
+}
+
+.sem-reservas p {
+  margin: 0 0 1.25rem;
+  font-size: 1.15rem;
+}
+
+.meus-dados {
+  padding: 1.5rem;
+  border: 1px solid var(--linha);
+  border-radius: var(--canto);
+}
+
+.meus-dados .resumo dd {
+  overflow-wrap: anywhere;
+}
+
+.meus-dados .resumo .email::first-letter {
+  text-transform: none;
+}
+
+.meus-dados form {
+  margin-top: 1rem;
+}
+
+/* Vermelho fica só para cancelar e para erros. */
+.lembrete .botao-discreto,
+.meus-dados .botao-discreto {
+  color: inherit;
+}

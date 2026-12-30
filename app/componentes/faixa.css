@@ -1,0 +1,144 @@
+/* Abertura das páginas internas */
+.faixa {
+  display: grid;
+  grid-template-columns: 1fr 34%;
+  min-height: 11rem;
+  background: var(--painel);
+  color: var(--no-painel);
+}
+
+.faixa-texto {
+  align-self: end;
+  padding: 1.5rem 1rem 1.75rem var(--margem);
+}
+
+.faixa h1 {
+  font-size: clamp(2.25rem, 9vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+}
+
+.faixa p {
+  max-width: 40ch;
+  margin: 0.8rem 0 0;
+  font-size: 1.1rem;
+}
+
+.faixa .quando::first-letter {
+  text-transform: uppercase;
+}
+
+.faixa .riscado {
+  text-decoration: line-through;
+}
+
+.faixa .botao {
+  margin-top: 1.25rem;
+  padding: 0.85rem 1.5rem;
+  background: var(--botao-painel);
+  color: var(--no-botao-painel);
+}
+
+.faixa a:not(.botao) {
+  display: inline-block;
+  padding: 0.4rem 0;
+}
+
+.faixa :focus-visible {
+  outline-color: var(--no-painel);
+}
+
+.faixa .foto {
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+  background: none;
+}
+
+.faixa .foto img {
+  position: absolute;
+  inset: 0;
+}
+
+@media (min-width: 60rem) {
+  .faixa {
+    grid-template-columns: 1fr 42%;
+    min-height: 22rem;
+  }
+
+  .faixa-texto {
+    padding-bottom: 2.75rem;
+  }
+
+  .faixa h1 {
+    font-size: clamp(3.5rem, 5.5vw, 5rem);
+  }
+
+  .faixa p {
+    font-size: 1.25rem;
+  }
+}
+
+/* Resumo com rótulo e valor: agendamento e reserva */
+.resumo {
+  margin: 0;
+}
+
+.resumo div {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--linha);
+}
+
+.resumo div:last-child {
+  border-bottom: 1px solid var(--linha);
+}
+
+.resumo dt {
+  color: var(--texto-fraco);
+}
+
+.resumo dd {
+  margin: 0;
+  font-weight: 650;
+}
+
+.resumo dd::first-letter {
+  text-transform: uppercase;
+}
+
+.resumo .falta {
+  color: var(--texto-fraco);
+  font-weight: 400;
+}
+
+/* Páginas em duas colunas: conteúdo e quadro ao lado */
+.pagina-larga {
+  padding: 2.5rem var(--margem) 5rem;
+}
+
+.pagina-larga h2 {
+  margin-bottom: 1rem;
+  font-size: 1.6rem;
+}
+
+.pagina-larga section {
+  margin-bottom: 3rem;
+}
+
+@media (min-width: 60rem) {
+  .pagina-larga {
+    padding-top: 4rem;
+  }
+
+  .duas-colunas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    align-items: start;
+    gap: 5rem;
+    max-width: 78rem;
+  }
+}

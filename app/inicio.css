@@ -1,0 +1,491 @@
+/* Página inicial. As cores vêm de globals.css. */
+
+.capa {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  min-height: 92svh;
+  padding: 1.25rem var(--margem) 3rem;
+  overflow: clip;
+  background: #111111;
+  color: #ffffff;
+}
+
+.capa > .foto {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  border-radius: 0;
+  background: none;
+}
+
+/* Escurece a foto, para o texto branco ficar legível. */
+.capa > .foto::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.88), rgb(0 0 0 / 0.55) 55%, rgb(0 0 0 / 0.65));
+  content: "";
+}
+
+.capa nav,
+.capa-texto {
+  position: relative;
+}
+
+.capa nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.capa nav a {
+  padding: 0.6rem 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.capa nav a:hover {
+  text-decoration: underline;
+}
+
+.capa nav a:last-child {
+  margin-left: auto;
+}
+
+.capa h1 {
+  max-width: 8ch;
+  font-size: clamp(3.75rem, 15vw, 11rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.88;
+}
+
+.capa-texto p {
+  max-width: 30ch;
+  margin: 1.5rem 0 1.75rem;
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+
+.capa-texto .capa-vaga {
+  max-width: none;
+  margin: 1.25rem 0 0;
+  font-size: 1.0625rem;
+}
+
+.capa .botao {
+  background: #ffffff;
+  color: #111111;
+}
+
+.capa .botao:hover {
+  background: #dcdcdc;
+}
+
+.capa :focus-visible,
+.contato :focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Espaço acima do título quando o menu leva até ele. */
+.cortes,
+.equipe {
+  scroll-margin-top: 2.5rem;
+}
+
+/* Preços */
+.precos {
+  padding: 5rem var(--margem);
+}
+
+.precos-lado p {
+  margin: 0.75rem 0 2rem;
+}
+
+.precos-lado .foto {
+  display: none;
+}
+
+.servico {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 0;
+  border-top: 1px solid var(--linha);
+  text-decoration: none;
+}
+
+.precos li:last-child .servico {
+  border-bottom: 1px solid var(--linha);
+}
+
+.servico-texto {
+  display: grid;
+  gap: 0.2rem;
+  line-height: 1.35;
+}
+
+.servico-texto strong {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.servico-duracao,
+.servico-acao {
+  color: var(--texto-fraco);
+}
+
+.servico-preco {
+  display: grid;
+  gap: 0.3rem;
+  justify-items: end;
+  font-size: 1.5rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.servico-acao {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.servico:hover .servico-acao {
+  color: var(--link);
+}
+
+/* Listas com foto em pé: cortes e barbeiros */
+.cortes,
+.equipe {
+  padding: 0 var(--margem) 5rem;
+}
+
+.cortes ul,
+.equipe ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 3rem 1.5rem;
+  margin-top: 2rem;
+}
+
+.cortes > p {
+  margin: 0.75rem 0 0;
+}
+
+.cortes .foto,
+.equipe .foto {
+  aspect-ratio: 4 / 5;
+}
+
+.cortes h3,
+.equipe h3 {
+  margin: 1rem 0 0.3rem;
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.cortes li p,
+.equipe li p {
+  margin: 0 0 0.35rem;
+}
+
+.equipe li p::first-letter {
+  text-transform: uppercase;
+}
+
+.cortes li a,
+.equipe li a {
+  display: inline-block;
+  padding: 0.5rem 0;
+  color: var(--link);
+  font-weight: 650;
+}
+
+/* Fotos dos barbeiros sempre em preto e branco, para combinarem entre si. */
+.equipe .foto img {
+  filter: grayscale(1);
+}
+
+/* Ambiente */
+.ambiente {
+  display: grid;
+  gap: 1.5rem;
+  padding: 0 var(--margem) 5rem;
+}
+
+.ambiente > .foto {
+  aspect-ratio: 3 / 2;
+}
+
+.ambiente > .foto:first-child {
+  aspect-ratio: 4 / 3;
+  margin-inline: calc(-1 * var(--margem));
+  border-radius: 0;
+}
+
+.ambiente-texto p {
+  max-width: 38ch;
+  margin: 1rem 0 0;
+  font-size: 1.2rem;
+}
+
+/* Perguntas */
+.perguntas {
+  padding: 4rem var(--margem) 5rem;
+  border-top: 1px solid var(--linha);
+}
+
+.perguntas h2 {
+  margin-bottom: 1.5rem;
+}
+
+.perguntas details {
+  border-bottom: 1px solid var(--linha);
+}
+
+.perguntas summary {
+  padding: 1.1rem 0;
+  font-size: 1.2rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.perguntas details p {
+  max-width: 60ch;
+  margin: 0;
+  padding-bottom: 1.4rem;
+}
+
+/* Rodapé */
+.contato {
+  padding: 4.5rem var(--margem) 2.5rem;
+  background: var(--painel);
+  color: var(--no-painel);
+}
+
+.contato-colunas {
+  display: grid;
+  gap: 3rem;
+}
+
+.contato-colunas p {
+  margin: 1rem 0 0;
+  font-size: 1.2rem;
+}
+
+.contato .botao {
+  margin-top: 1.75rem;
+  background: var(--botao-painel);
+  color: var(--no-botao-painel);
+}
+
+.contato .botao:hover {
+  opacity: 0.88;
+}
+
+.contato dl {
+  max-width: 24rem;
+  margin: 1rem 0 0;
+}
+
+.contato dl div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.25);
+}
+
+.contato dt::first-letter {
+  text-transform: uppercase;
+}
+
+.contato dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.contato-fim {
+  margin-top: 4rem;
+  font-size: 0.95rem;
+}
+
+.contato-fim p {
+  max-width: 70ch;
+}
+
+.contato-fim summary {
+  cursor: pointer;
+}
+
+@media (min-width: 60rem) {
+  .capa {
+    min-height: 100svh;
+    padding-bottom: 4rem;
+  }
+
+  .precos,
+  .contato-colunas,
+  .perguntas {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 5rem;
+  }
+
+  .precos,
+  .cortes,
+  .equipe,
+  .ambiente {
+    padding-bottom: 8rem;
+  }
+
+  .precos {
+    padding-top: 8rem;
+  }
+
+  .capa ~ main h2 {
+    font-size: 3rem;
+  }
+
+  /* A foto acompanha a lista de preços enquanto ela rola. */
+  .precos-lado {
+    position: sticky;
+    top: 3rem;
+    align-self: start;
+  }
+
+  .precos-lado .foto {
+    display: block;
+    height: min(60vh, 36rem);
+    width: 100%;
+    aspect-ratio: auto;
+  }
+
+  .servico {
+    grid-template-columns: 8rem 1fr auto;
+    column-gap: 1.75rem;
+  }
+
+  .servico-preco {
+    font-size: 2rem;
+  }
+
+  .equipe ul {
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  }
+
+  .ambiente {
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: 5rem 1.5rem;
+  }
+
+  .ambiente > .foto:first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 21 / 9;
+  }
+
+  .ambiente-texto {
+    align-self: center;
+  }
+
+  .ambiente > .foto:nth-child(3) {
+    aspect-ratio: 4 / 5;
+  }
+
+  .ambiente > .foto:nth-child(4) {
+    grid-column: 1;
+    grid-row: 2 / 4;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .ambiente > .foto:nth-child(3) {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .ambiente-texto {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+/*
+  Movimento ao rolar a tela. Só CSS, sem JavaScript.
+  - Quem pediu menos movimento no sistema vê a página parada.
+  - Navegador sem suporte também vê tudo, sem o movimento.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .servico .foto img,
+  .cortes .foto img {
+    transition: scale 0.5s ease-out;
+  }
+
+  .servico:hover .foto img,
+  .cortes li:hover .foto img {
+    scale: 1.05;
+  }
+
+  @supports (animation-timeline: view()) {
+    /* A capa desce mais devagar que o texto. */
+    .capa > .foto img {
+      animation: afundar linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+
+    /* As fotos se abrem ao entrar na tela. */
+    .cortes .foto,
+    .equipe .foto,
+    .ambiente > .foto {
+      animation: abrir linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+
+    /* E a imagem desliza dentro do quadro enquanto a tela rola. */
+    .equipe .foto img,
+    .ambiente > .foto img,
+    .precos-lado .foto img {
+      animation: deslizar linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes afundar {
+  to {
+    translate: 0 18%;
+    scale: 1.08;
+  }
+}
+
+@keyframes abrir {
+  from {
+    clip-path: inset(22% 8% 0 8% round 4px);
+  }
+  to {
+    clip-path: inset(0 round 4px);
+  }
+}
+
+@keyframes deslizar {
+  from {
+    translate: 0 -6%;
+    scale: 1.14;
+  }
+  to {
+    translate: 0 6%;
+    scale: 1.14;
+  }
+}

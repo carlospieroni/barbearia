@@ -1,0 +1,635 @@
+/* Painel do dono. O resumo em lista (.resumo) fica em componentes/faixa.css. */
+@import "../componentes/faixa.css";
+
+/* Menu */
+.menu-do-dono {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 2rem;
+  padding: 0.5rem var(--margem);
+  background: var(--painel);
+  color: var(--no-painel);
+}
+
+.menu-do-dono :focus-visible {
+  outline-color: var(--no-painel);
+}
+
+.menu-do-dono a {
+  text-decoration: none;
+}
+
+.menu-do-dono .menu-nome {
+  padding: 0.4rem 0;
+  font: 750 1.4rem var(--letra-do-titulo);
+}
+
+.menu-do-dono nav {
+  display: flex;
+  order: 1;
+  gap: 1.5rem;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.menu-do-dono nav a {
+  padding: 0.7rem 0 0.55rem;
+  border-bottom: 3px solid transparent;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.menu-do-dono nav a:hover,
+.menu-do-dono nav a[aria-current] {
+  border-color: currentcolor;
+}
+
+.menu-fim {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-left: auto;
+}
+
+.menu-fim a,
+.menu-fim button {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 400 1rem / 2.75rem var(--texto);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.painel {
+  padding: 2rem var(--margem) 4rem;
+}
+
+.painel > h1:not(.so-leitor) {
+  margin-bottom: 1.5rem;
+  color: var(--titulo);
+  font-size: clamp(2.25rem, 7vw, 3rem);
+}
+
+.painel h2 {
+  font-size: 1.5rem;
+}
+
+/* Botões */
+.botao-claro,
+.detalhes button {
+  display: inline-block;
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--canto);
+  background: var(--cartao);
+  color: var(--tinta);
+  font: 600 1rem / 2.9rem var(--texto);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.botao-claro:hover,
+.detalhes button:hover {
+  background: var(--claro);
+}
+
+.detalhes .perigo {
+  border-color: var(--vermelho);
+  color: var(--vermelho);
+}
+
+.painel .barra .botao {
+  padding: 0 1.25rem;
+  font-size: 1rem;
+  line-height: 3rem;
+}
+
+.aviso {
+  margin: 0 0 1.5rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--canto);
+  background: var(--claro);
+}
+
+/* Resumo de hoje */
+.resumo-de-hoje {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 2rem;
+  border: 1px solid var(--linha);
+  border-radius: var(--canto);
+}
+
+.resumo-de-hoje > div {
+  padding: 1.1rem 1.25rem;
+}
+
+.resumo-de-hoje > div + div {
+  border-top: 1px solid var(--linha);
+}
+
+.resumo-de-hoje > div:last-child {
+  border-left: 1px solid var(--linha);
+}
+
+.proximo-cliente {
+  grid-column: 1 / -1;
+}
+
+.resumo-de-hoje h2 {
+  color: var(--texto-fraco);
+  font: 600 1rem / 1.3 var(--texto);
+  letter-spacing: 0;
+}
+
+.resumo-de-hoje p {
+  margin: 0.2rem 0 0;
+}
+
+.resumo-de-hoje .destaque {
+  font-size: 1.7rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* Barra da agenda */
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.painel .periodo-aberto {
+  width: 100%;
+  font-size: 1.75rem;
+}
+
+.periodo-aberto::first-letter,
+.data-por-extenso::first-letter {
+  text-transform: uppercase;
+}
+
+.grupo {
+  display: flex;
+  border: 1px solid var(--borda);
+  border-radius: var(--canto);
+  overflow: clip;
+}
+
+.grupo a {
+  padding: 0 1rem;
+  font-weight: 600;
+  line-height: 2.9rem;
+  text-decoration: none;
+}
+
+.grupo a + a {
+  border-left: 1px solid var(--linha);
+}
+
+.grupo a:hover {
+  background: var(--claro);
+}
+
+.grupo a[aria-current] {
+  background: var(--escolha);
+  color: var(--na-escolha);
+}
+
+.grupo a:focus-visible {
+  outline-offset: -4px;
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin: 1.25rem 0 0.75rem;
+}
+
+.legenda span,
+.lista .cor {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+}
+
+.cor-de-bloqueio {
+  background: repeating-linear-gradient(135deg, var(--borda) 0 2px, var(--claro) 2px 5px);
+}
+
+/* Reserva ou bloqueio aberto: quadro que fica por cima da agenda. */
+.detalhes {
+  position: fixed;
+  z-index: 3;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow-y: auto;
+  max-height: 85svh;
+  padding: 1.5rem var(--margem);
+  border-top: 1px solid var(--borda);
+  background: var(--cartao);
+  box-shadow: 0 0 3rem rgb(0 0 0 / 0.3);
+}
+
+.detalhes h2 {
+  margin-bottom: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.detalhes .barra {
+  margin: 1rem 0;
+}
+
+/* Cada minuto ocupa 1,2 pixel: uma hora tem 72 pixels. */
+.agenda {
+  --minuto: 1.2px;
+  --topo: 3rem;
+  display: grid;
+  grid-template-columns: 3.25rem repeat(
+      var(--dias),
+      minmax(max(9rem, var(--barbeiros) * 3.25rem), 1fr)
+    );
+  overflow: auto;
+  max-height: 85svh;
+  border: 1px solid var(--linha);
+  border-radius: var(--canto);
+}
+
+.agenda h3 {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  height: var(--topo);
+  margin: 0;
+  border-bottom: 1px solid var(--borda);
+  border-left: 1px solid var(--linha);
+  background: var(--cartao);
+  font: 650 1rem / var(--topo) var(--texto);
+  text-align: center;
+}
+
+.agenda h3 a {
+  display: block;
+  text-decoration: none;
+}
+
+.agenda h3 a:hover {
+  text-decoration: underline;
+}
+
+.agenda h3 a:focus-visible {
+  outline-offset: -4px;
+}
+
+.agenda .hoje {
+  background: var(--escolha);
+  color: var(--na-escolha);
+}
+
+/* As horas ficam paradas quando a semana rola para o lado. */
+.horas {
+  position: sticky;
+  z-index: 1;
+  left: 0;
+  padding-top: var(--topo);
+  background: var(--cartao);
+  color: var(--texto-fraco);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.horas span {
+  display: block;
+  height: calc(var(--duracao) * var(--minuto));
+  padding: 0.15rem 0.5rem 0 0;
+  text-align: right;
+}
+
+.colunas {
+  position: relative;
+  display: flex;
+  height: calc(var(--altura) * var(--minuto));
+  border-left: 1px solid var(--borda);
+  background: repeating-linear-gradient(
+    var(--linha) 0 1px,
+    var(--cartao) 1px calc(60 * var(--minuto))
+  );
+}
+
+.coluna {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.coluna + .coluna {
+  border-left: 1px dotted var(--linha);
+}
+
+.fora,
+.bloqueio,
+.reserva,
+.agora {
+  position: absolute;
+  top: calc(var(--inicio) * var(--minuto));
+  right: 0;
+  left: 0;
+  height: calc(var(--duracao) * var(--minuto));
+}
+
+.fora {
+  background: color-mix(in srgb, var(--tinta) 7%, transparent);
+}
+
+.reserva,
+.bloqueio {
+  overflow: hidden;
+  margin: 0 1px;
+  padding: 0.2rem 0.35rem;
+  border-radius: 3px;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.reserva {
+  border-bottom: 1px solid #ffffff;
+  color: #ffffff;
+}
+
+.reserva > * {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reserva:hover,
+.bloqueio:hover {
+  filter: brightness(0.88);
+}
+
+.bloqueio {
+  background: repeating-linear-gradient(135deg, var(--linha) 0 6px, var(--claro) 6px 12px);
+  color: var(--tinta);
+}
+
+.agora {
+  z-index: 1;
+  border-top: 2px solid var(--vermelho);
+  pointer-events: none;
+}
+
+/* Um dia só: cada barbeiro tem uma coluna larga, com o nome no alto. */
+.um-dia {
+  grid-template-columns: 3.25rem minmax(26rem, 1fr);
+}
+
+.um-dia .colunas {
+  height: calc(var(--altura) * var(--minuto) + 2.25rem);
+  padding-top: 2.25rem;
+  background-position: 0 2.25rem;
+}
+
+.um-dia .horas {
+  padding-top: calc(var(--topo) + 2.25rem);
+}
+
+.um-dia .agora {
+  margin-top: 2.25rem;
+}
+
+.nome-da-coluna {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: 2.25rem;
+  background: var(--cartao);
+  font-weight: 650;
+  line-height: 2.25rem;
+  text-align: center;
+}
+
+.um-dia :is(.reserva, .bloqueio) {
+  font-size: 0.95rem;
+}
+
+.um-dia .reserva span {
+  display: inline;
+  margin-right: 0.5rem;
+}
+
+/* Listas: cadastro, bloqueios e canceladas */
+.lista {
+  margin: 0 0 1.5rem;
+}
+
+.lista li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--linha);
+}
+
+.lista li > .foto {
+  flex: none;
+  width: 4.5rem;
+}
+
+.lista li > p {
+  flex: 1;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.lista li > p::first-letter,
+.canceladas li p::first-letter {
+  text-transform: uppercase;
+}
+
+.lista strong {
+  font-size: 1.15rem;
+}
+
+.lista li > a {
+  padding: 0.6rem 0;
+  font-weight: 600;
+}
+
+.lista [data-fora] .foto img {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+.canceladas {
+  margin-top: 3rem;
+}
+
+.canceladas ul {
+  margin-top: 1rem;
+}
+
+.canceladas li {
+  display: grid;
+  gap: 0.35rem 2rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--linha);
+  overflow-wrap: anywhere;
+}
+
+.canceladas li p {
+  margin: 0;
+}
+
+/* Formulários */
+.quadro {
+  padding: 1.5rem;
+  border: 1px solid var(--linha);
+  border-radius: var(--canto);
+}
+
+.quadro > h2 {
+  margin-bottom: 1rem;
+}
+
+.quadro > .lista {
+  margin-bottom: 0;
+}
+
+.data-por-extenso {
+  margin: 0 0 1.25rem;
+}
+
+.lado-a-lado,
+.duas-listas {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.lado-a-lado {
+  margin-top: 1.5rem;
+}
+
+.duas-listas h2 {
+  margin-bottom: 1rem;
+}
+
+.dois-campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.dois-campos input {
+  min-width: 0;
+}
+
+.painel .formulario {
+  max-width: 32rem;
+}
+
+.formulario fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.formulario legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+@media (min-width: 60rem) {
+  .menu-do-dono nav {
+    order: 0;
+    width: auto;
+  }
+
+  .resumo-de-hoje {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+
+  .proximo-cliente {
+    grid-column: auto;
+  }
+
+  .resumo-de-hoje > div + div {
+    border-top: 0;
+    border-left: 1px solid var(--linha);
+  }
+
+  .painel .periodo-aberto {
+    width: auto;
+    margin-right: auto;
+  }
+
+  .detalhes {
+    top: 0;
+    left: auto;
+    width: 25rem;
+    max-height: none;
+    padding: 2rem 1.75rem;
+    border-top: 0;
+    border-left: 1px solid var(--borda);
+  }
+
+  .canceladas li {
+    grid-template-columns: 1fr 1.4fr 1.4fr;
+  }
+
+  .lado-a-lado {
+    grid-template-columns: minmax(0, 32rem) minmax(0, 28rem);
+    align-items: start;
+    gap: 4rem;
+  }
+
+  .duas-listas {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+
+/* E-mails que não foram enviados */
+.avisos-pendentes h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+}
+
+.avisos-pendentes ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.avisos-pendentes li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--borda);
+}
+
+.avisos-pendentes p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.detalhes .cancelamento button {
+  margin-top: 1rem;
+}

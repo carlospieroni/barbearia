@@ -1,0 +1,140 @@
+/* Escolha do serviço */
+.cartoes-de-servico {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 2.25rem 1.5rem;
+}
+
+.cartoes-de-servico a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.2rem 1rem;
+  text-decoration: none;
+}
+
+.cartoes-de-servico .foto {
+  grid-column: 1 / -1;
+  margin-bottom: 0.7rem;
+  aspect-ratio: 3 / 2;
+}
+
+.cartoes-de-servico strong {
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.cartoes-de-servico span:not(.foto) {
+  grid-column: 1 / -1;
+}
+
+.cartoes-de-servico .duracao {
+  color: var(--texto-fraco);
+}
+
+.cartoes-de-servico a:hover strong:first-of-type {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cartoes-de-servico img {
+    transition: scale 0.5s ease-out;
+  }
+
+  .cartoes-de-servico a:hover img {
+    scale: 1.05;
+  }
+}
+
+/* Escolha do barbeiro, com o retrato */
+.retratos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: 0.75rem;
+}
+
+.retratos a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--linha);
+  border-radius: var(--canto);
+  overflow: clip;
+  background: var(--cartao);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.retratos .foto {
+  border-radius: 0;
+}
+
+.retratos .foto img {
+  filter: grayscale(1);
+}
+
+.retratos .nome {
+  padding: 0.7rem 0.8rem;
+}
+
+.retratos .todos {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  padding: 0.7rem 0.8rem;
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+
+.retratos a:hover {
+  border-color: var(--borda);
+  background: var(--claro);
+}
+
+.retratos a[aria-current] {
+  border-color: var(--escolha);
+  background: var(--escolha);
+  color: var(--na-escolha);
+}
+
+.agendamento .horarios {
+  grid-template-columns: repeat(auto-fill, minmax(5.25rem, 1fr));
+  gap: 0.5rem;
+}
+
+.agendamento .horarios a {
+  border-radius: var(--canto);
+}
+
+.agendamento .calendario {
+  max-width: none;
+}
+
+.agendamento .data-aberta {
+  margin: 0;
+  color: var(--texto-fraco);
+}
+
+.agendamento .data-aberta::first-letter {
+  text-transform: uppercase;
+}
+
+.agendamento .dados {
+  scroll-margin-top: 1rem;
+}
+
+.agendamento .dados .resumo {
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 60rem) {
+  .agendamento > .dados {
+    position: sticky;
+    top: 1.5rem;
+  }
+
+  .agendamento .calendario :is(a, .sem-vaga) {
+    min-height: 4rem;
+    font-size: 1.15rem;
+  }
+}
