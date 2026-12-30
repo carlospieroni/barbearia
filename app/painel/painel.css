@@ -427,7 +427,7 @@
   font-size: 0.95rem;
 }
 
-.um-dia .reserva span {
+.um-dia .reserva :is(strong, span) {
   display: inline;
   margin-right: 0.5rem;
 }

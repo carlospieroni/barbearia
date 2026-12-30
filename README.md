@@ -1,8 +1,50 @@
 # Site de agenda para barbearia
 
-O cliente vê os cortes, os barbeiros e os horários livres, e reserva. O dono cuida da agenda em `/painel`.
+Site de agendamento para barbearias. O cliente escolhe o corte, o barbeiro e o horário, e o dono cuida da agenda em um painel próprio.
 
-Feito com Next.js, JavaScript e Postgres. As regras de funcionamento estão em [docs/regras-da-agenda.md](docs/regras-da-agenda.md).
+**[Ver o site no ar](https://projetobarbearia-ruddy.vercel.app)** (a Navalha & Cia é uma barbearia fictícia)
+
+![Página inicial com o nome da barbearia sobre uma foto do salão](docs/imagens/inicio.jpg)
+
+| Agendamento | Painel do dono |
+|---|---|
+| ![Escolha do barbeiro e do dia, com o resumo da reserva ao lado](docs/imagens/agendar.jpg) | ![Agenda do dia com uma coluna para cada barbeiro](docs/imagens/painel.jpg) |
+
+## O que ele faz
+
+**Para o cliente**
+
+- Mostra só os horários livres, de acordo com o expediente, o almoço e as folgas de cada barbeiro
+- Reserva com nome e telefone, sem precisar de conta
+- Cancela por um link até 2 horas antes e pode explicar o motivo
+- Com uma conta, recebe a confirmação por e-mail e vê as reservas anteriores
+
+**Para o dono**
+
+- Agenda por dia e por semana, com uma cor para cada barbeiro
+- Bloqueio de folgas, feriados e férias
+- Reserva para quem liga ou chega na hora
+- Edição de serviços, preços, barbeiros e horários
+
+O barbeiro recebe cada reserva por e-mail, com convite para a agenda dele.
+
+## Tecnologias
+
+- **Next.js e React**, em JavaScript
+- **Postgres**, no Neon
+- **Resend**, para os e-mails
+- **CSS puro**, com animações ligadas à rolagem da página
+- **Vercel**, para a hospedagem
+
+## Decisões que valem uma olhada
+
+- **Dois clientes no mesmo horário:** quem impede é o banco, com uma regra que recusa reservas que se chocam. Funciona mesmo se os dois confirmarem no mesmo instante. Veja [banco/tabelas.sql](banco/tabelas.sql).
+- **Cálculo dos horários:** fica separado das telas e do banco, em [lib/horarios.js](lib/horarios.js), e por isso é fácil de testar.
+- **Senhas:** o banco guarda só um resumo delas, feito com scrypt.
+- **E-mail com falha:** a reserva continua valendo, e o dono vê no painel o que não foi enviado.
+- **Testes:** rodam em um Postgres dentro do Node, sem tocar no banco de verdade.
+
+As regras de funcionamento estão em [docs/regras-da-agenda.md](docs/regras-da-agenda.md).
 
 ## Ligar no seu computador
 
@@ -57,7 +99,7 @@ Cada barbearia tem a sua cópia: um projeto, um banco e senhas próprias. Não r
 
 **1. Dados da barbearia**
 
-- [ ] `dados/barbearia.js`: nome, contato, serviços e barbeiros iniciais
+- [ ] `dados/barbearia.js`: nome, contato, serviços e barbeiros iniciais. Mude `demonstracao` para `false`
 - [ ] `dados/apresentacao.js` e `dados/fotos.js`: textos e fotos da própria barbearia
 - [ ] `app/termos/page.js`: texto revisado por um advogado
 

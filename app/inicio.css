@@ -315,6 +315,12 @@
   font-size: 0.95rem;
 }
 
+.contato-fim .demonstracao {
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
 .contato-fim p {
   max-width: 70ch;
 }

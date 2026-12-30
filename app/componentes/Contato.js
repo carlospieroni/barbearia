@@ -4,7 +4,7 @@ import { formatarHora, formatarTelefone, nomeDoDia } from "../../lib/formatar";
 import { horarioDeFuncionamento } from "../../lib/horarios";
 
 export default function Contato({ barbeiros, creditos }) {
-  const { nome, endereco, mapa, whatsapp, instagram } = barbearia;
+  const { nome, endereco, mapa, whatsapp, instagram, demonstracao } = barbearia;
   return (
     <footer className="contato" id="contato">
       <div className="contato-colunas">
@@ -43,6 +43,12 @@ export default function Contato({ barbeiros, creditos }) {
       </div>
 
       <div className="contato-fim">
+        {demonstracao && (
+          <p className="demonstracao">
+            Site de demonstração. A {nome} é uma barbearia fictícia, e as reservas não são
+            atendidas.
+          </p>
+        )}
         <p>
           {nome}. <Link href="/termos">Termos de uso</Link>
         </p>

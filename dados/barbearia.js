@@ -9,6 +9,7 @@
 export const barbearia = {
   nome: "Navalha & Cia",
   chamada: "Corte, barba e luzes, de terça a sábado, com hora marcada.",
+  demonstracao: true, // mostra o aviso no rodapé; mude para false numa barbearia real
   visual: "preto-e-branco", // ou "vinho"
   servicoEmDestaque: "degrade", // a foto ao lado dos preços
   email: "contato@example.com", // aparece nos termos de uso
