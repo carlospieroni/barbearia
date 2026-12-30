@@ -1,5 +1,7 @@
 # Site de agenda para barbearia
 
+Site feito para projeto de estudos e portiforio.
+
 Site de agendamento para barbearias. O cliente escolhe o corte, o barbeiro e o horário, e o dono cuida da agenda em um painel próprio.
 
 **[Ver o site no ar](https://projetobarbearia-ruddy.vercel.app)** (a Navalha & Cia é uma barbearia fictícia)
